@@ -1,0 +1,139 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1790204219079,
+      "tag": "0000_chat_upgrades",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790456796757,
+      "tag": "0001_assistant_messages",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792621792835,
+      "tag": "0002_push_reminders",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1792621817210,
+      "tag": "0003_cron_token_check",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793546108139,
+      "tag": "0004_user_roles_own_select",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793602486931,
+      "tag": "0005_scoring_5_2_1",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793602692205,
+      "tag": "0006_restore_scoring_5_3_1",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1793878246993,
+      "tag": "0007_fixtures_tier",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1793880477454,
+      "tag": "0008_fixtures_is_active",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1794007879548,
+      "tag": "0009_activate_exact_ten_fixtures",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1794039147726,
+      "tag": "0010_auto_pick_safety_net",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1794039202507,
+      "tag": "0011_auto_pick_fill",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1794039346560,
+      "tag": "0012_auto_joker",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1794175866703,
+      "tag": "0013_multi_week_active",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1794956066510,
+      "tag": "0014_restrict_profiles_and_storage_reads",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1795517218719,
+      "tag": "0015_universal_missed_prediction_fallback",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1795737434860,
+      "tag": "0016_bind_shared_chat_image_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796207807545,
+      "tag": "0017_gameweek_joker_reselection_deadlines",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796208493358,
+      "tag": "0018_protect_expired_joker_from_deletion",
+      "breakpoints": true
+    }
+  ]
+}

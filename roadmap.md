@@ -1,0 +1,10 @@
+- [x] Import available next Saturday/Sunday fixtures with per-league coverage reporting; Premier League and Championship imported successfully.
+- [x] Provide CSV import for unavailable tiers 3–7, as chosen by the user; actual lower-league rows await their CSV file.
+- [x] Review imported matches together and atomically activate exactly ten for the next game week.
+- [x] Restrict predictions to active fixtures and verify the signed-in admin-to-player flow; restored original inactive state after testing.- [x] Auto-pick: fill default score for missed predictions at kick-off
+- [x] Add and verify universal 2–1 fallback for missing predictions with custom Auto-Pick disabled.
+- [x] Update Guidebook to explain the fallback and existing check timing.
+- [x] Replace app branding throughout, preserving the website address and player data.
+- [x] Verify the renamed screens on mobile and desktop.
+- [x] Reset Josh’s GW26 joker and enforce his one-off 2 December, 7pm deadline without reopening scores.
+- [x] Test the exception, automatic fallback and normal joker rules; verify saving and removing a temporary joker as Josh.
