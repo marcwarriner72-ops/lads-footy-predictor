@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { ArrowLeft, CalendarDays, Trophy } from "lucide-react";
+import { ArrowLeft, CalendarDays, Check, Copy, Share2, Trophy } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -25,6 +25,8 @@ export const Route = createFileRoute("/cheltenham")({
   }),
   component: CheltenhamPage,
 });
+
+const CHELTENHAM_PREDICTOR_URL = "https://cheltenham-predictor-warriner.vercel.app/";
 
 // Gold Cup: Friday 19 March 2027, 16:00 UK time
 const GOLD_CUP = new Date("2027-03-19T16:00:00Z");
@@ -60,6 +62,33 @@ const MARCH_DAYS = 31;
 
 function CheltenhamPage() {
   const c = useCountdown(GOLD_CUP);
+  const [copied, setCopied] = useState(false);
+
+  async function copyInviteLink() {
+    try {
+      await navigator.clipboard.writeText(CHELTENHAM_PREDICTOR_URL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  async function shareInviteLink() {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "Cheltenham Festival Predictor",
+          text: "Coming soon — Cheltenham Festival Predictor. One pick per race, all 28 races, 16–19 March 2027. Get signed up ready:",
+          url: CHELTENHAM_PREDICTOR_URL,
+        });
+        return;
+      } catch {
+        return;
+      }
+    }
+    await copyInviteLink();
+  }
 
   const cells: (number | null)[] = [
     ...Array.from({ length: MARCH_2027_OFFSET }, () => null),
@@ -106,6 +135,45 @@ function CheltenhamPage() {
                 </div>
               </div>
             ))}
+          </div>
+        </Card>
+
+        <Card className="border-accent/60 p-5 text-center">
+          <div className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+            Coming soon
+          </div>
+          <h2 className="mt-2 font-display text-3xl tracking-wide text-accent">
+            CHELTENHAM FESTIVAL PREDICTOR
+          </h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            One pick per race, all 28 races across the four days. Invite your mates and get
+            them signed up ready for March:
+          </p>
+          <a
+            href={CHELTENHAM_PREDICTOR_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-4 block break-all rounded-xl border border-accent/40 bg-secondary/40 px-3 py-3 font-semibold text-accent underline-offset-4 hover:underline"
+          >
+            https://cheltenham-predictor-warriner.vercel.app/
+          </a>
+          <div className="mt-3 flex gap-2">
+            <button
+              type="button"
+              onClick={copyInviteLink}
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-secondary px-3 py-3 font-semibold text-foreground transition-colors hover:bg-secondary/70"
+            >
+              {copied ? <Check className="size-5" /> : <Copy className="size-5" />}
+              {copied ? "Copied" : "Copy link"}
+            </button>
+            <button
+              type="button"
+              onClick={shareInviteLink}
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-accent px-3 py-3 font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+            >
+              <Share2 className="size-5" />
+              Invite friends
+            </button>
           </div>
         </Card>
 
