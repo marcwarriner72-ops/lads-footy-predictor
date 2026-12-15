@@ -88,21 +88,14 @@ function ExportHistoryCard() {
         }
       }
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-      const file = new File([blob], "footy-history-export.json", { type: "application/json" });
-      const nav = navigator as Navigator & {
-        canShare?: (data: { files: File[] }) => boolean;
-        share?: (data: { files: File[]; title: string }) => Promise<void>;
-      };
-      if (nav.canShare?.({ files: [file] }) && nav.share) {
-        await nav.share({ files: [file], title: "Footy history export" });
-      } else {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "footy-history-export.json";
-        a.click();
-        URL.revokeObjectURL(url);
-      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "footy-history-export.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
       setSummary(counts.join(" · "));
       toast.success("History export ready — send the file to Marc 2");
     } catch (e) {
