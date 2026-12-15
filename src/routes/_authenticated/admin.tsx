@@ -37,6 +37,96 @@ import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { sendCustomPush } from "@/lib/admin-push.functions";
 
+function ExportHistoryCard() {
+  const [busy, setBusy] = useState(false);
+  const [summary, setSummary] = useState("");
+
+  async function fetchAll(table: string) {
+    const rows: unknown[] = [];
+    const pageSize = 1000;
+    for (let from = 0; ; from += pageSize) {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const { data, error } = await (supabase as any)
+        .from(table)
+        .select("*")
+        .range(from, from + pageSize - 1);
+      if (error) throw new Error(`${table}: ${error.message}`);
+      rows.push(...(data ?? []));
+      if (!data || data.length < pageSize) break;
+    }
+    return rows;
+  }
+
+  async function exportHistory() {
+    setBusy(true);
+    setSummary("");
+    try {
+      const tables = [
+        "profiles",
+        "predictions",
+        "fixtures",
+        "messages",
+        "user_roles",
+        "competitions",
+        "app_settings",
+        "league_table",
+        "game_week_table",
+      ];
+      const data: Record<string, unknown> = {
+        exportedAt: new Date().toISOString(),
+        source: "lads-footy-predictor.vercel.app admin export",
+      };
+      const counts: string[] = [];
+      for (const table of tables) {
+        try {
+          const rows = await fetchAll(table);
+          data[table] = rows;
+          counts.push(`${table}: ${rows.length}`);
+        } catch (e) {
+          data[`${table}_error`] = e instanceof Error ? e.message : String(e);
+          counts.push(`${table}: failed`);
+        }
+      }
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const file = new File([blob], "footy-history-export.json", { type: "application/json" });
+      const nav = navigator as Navigator & {
+        canShare?: (data: { files: File[] }) => boolean;
+        share?: (data: { files: File[]; title: string }) => Promise<void>;
+      };
+      if (nav.canShare?.({ files: [file] }) && nav.share) {
+        await nav.share({ files: [file], title: "Footy history export" });
+      } else {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "footy-history-export.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+      setSummary(counts.join(" · "));
+      toast.success("History export ready — send the file to Marc 2");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Export failed");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Card className="p-4">
+      <h2 className="font-bold">Export history for Firebase move</h2>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Downloads players, predictions, fixtures, messages and tables as one JSON file.
+        Send that file to Marc 2 so your history and totals come across to the new app.
+      </p>
+      {summary && <p className="mt-3 text-sm font-medium">{summary}</p>}
+      <Button className="mt-4" disabled={busy} onClick={exportHistory}>
+        {busy ? "Exporting…" : "Export history"}
+      </Button>
+    </Card>
+  );
+}
+
 function ClearFixturesCard() {
   const qc = useQueryClient();
   const getStatus = useServerFn(getFixtureClearStatus);
@@ -460,6 +550,8 @@ function AdminPage() {
           label: `${f.home_team} vs ${f.away_team}${f.game_week !== null ? ` · GW ${f.game_week}` : ""}`,
         }))}
       />
+
+          <ExportHistoryCard />
 
           <div className="pt-6"><ClearFixturesCard /></div>
         </TabsContent>
