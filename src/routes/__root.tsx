@@ -136,7 +136,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{var t=localStorage.getItem('the-lads-theme');document.documentElement.classList.toggle('dark',t!=='light');var p=localStorage.getItem('the-lads-palette');if(p&&p!=='blue')document.documentElement.dataset.palette=p;}catch(e){}",
+              "if(location.hostname==='theladsfootypredictor.lovable.app'){location.replace('https://lads-footy-predictor.web.app/');}try{var t=localStorage.getItem('the-lads-theme');document.documentElement.classList.toggle('dark',t!=='light');var p=localStorage.getItem('the-lads-palette');if(p&&p!=='blue')document.documentElement.dataset.palette=p;}catch(e){}",
           }}
         />
       </head>
